@@ -128,21 +128,26 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .pl-item.active{color:var(--ink);border-color:rgba(93,240,168,.4);background:rgba(93,240,168,.07)}
 
 /* ---------- PHOTO TILES ---------- */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.photo{padding:14px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s ease,border-color .3s ease,background .3s ease,opacity .7s cubic-bezier(.22,.7,.2,1)}
-.photo:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--glass-2)}
-.photo .frame{border-radius:12px;background:#f4f6fb;overflow:hidden;display:grid;place-items:center;aspect-ratio:4/3}
-.photo .frame img{width:100%;height:100%;object-fit:contain}
-.photo .frame.cover img{object-fit:cover}
-.photo.wide{grid-column:span 3}
-.photo.wide .frame{aspect-ratio:auto}
-.photo.span2{grid-column:span 2}
-.photo{display:flex;flex-direction:column}
-.photo.span2 .frame{flex:1;aspect-ratio:auto;position:relative;min-height:160px}
-.photo.span2 .frame img{position:absolute;inset:0}
-.photo figcaption{padding:14px 6px 4px}
-.photo figcaption h3{font-size:16px;font-weight:700}
-.photo figcaption p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tech-grid + .tech-grid{margin-top:18px}
+.product{position:relative;display:flex;flex-direction:column;padding:16px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:transform .3s ease,border-color .3s ease,background .3s ease,opacity .7s cubic-bezier(.22,.7,.2,1)}
+.product:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--glass-2)}
+.product .stage{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:12px;padding:18px;background:radial-gradient(70% 70% at 50% 42%, rgba(190,210,255,.16), rgba(120,150,230,.05) 55%, transparent 75%),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0))}
+.product .stage::after{content:"";position:absolute;left:18%;right:18%;bottom:10%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(4px);z-index:0}
+.product .stage img{position:relative;z-index:1;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.22,.7,.2,1)}
+.product:hover .stage img{transform:scale(1.04)}
+.product .stage.trio{aspect-ratio:auto;flex:1;min-height:190px;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,28px);align-items:end}
+.product .stage.trio figure{display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end}
+.product .stage.trio img{max-height:clamp(90px,13vw,170px)}
+.product .stage.trio figcaption{position:relative;z-index:1;font-size:12.5px;font-weight:600;color:var(--muted)}
+.product .stage.photo{padding:0;overflow:hidden;aspect-ratio:3/4}
+.product .stage.photo::after{display:none}
+.product .stage.photo img{width:100%;height:100%;object-fit:cover;filter:none}
+.product .meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 6px 4px}
+.product h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.product p{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.55}
+.badge{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);padding:4px 10px;border-radius:999px;background:rgba(93,240,168,.1);border:1px solid rgba(93,240,168,.22)}
+.span2{grid-column:span 2}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 
@@ -176,14 +181,15 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .form input,.form textarea{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line-strong);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s ease,box-shadow .2s ease;resize:vertical}
 .form input:focus,.form textarea:focus{border-color:rgba(93,240,168,.55);box-shadow:0 0 0 4px rgba(93,240,168,.1)}
 .form .btn{justify-self:start}
-.footer{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-top:clamp(64px,9vw,110px);padding-top:48px;border-top:1px solid var(--line)}
+.footer-panel{margin-top:clamp(64px,9vw,110px);padding:clamp(32px,4vw,48px) clamp(22px,4vw,48px) 28px;border-radius:var(--radius-lg);background:rgba(4,6,15,.8);border:1px solid var(--line-strong);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.footer{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
 .footer-brand p{margin-top:14px;color:var(--muted);font-size:14.5px;max-width:300px;line-height:1.6}
 .footer-cols{display:flex;gap:clamp(36px,6vw,80px);flex-wrap:wrap}
 .footer-cols h5{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:16px}
 .footer-cols ul{list-style:none;display:grid;gap:10px}
 .footer-cols a{font-size:14.5px;color:var(--muted);transition:color .2s}
 .footer-cols a:hover{color:var(--ink)}
-.copyright{text-align:center;margin-top:56px;font-size:13px;color:var(--muted-2)}
+.copyright{text-align:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted-2)}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:980px){
@@ -193,8 +199,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
   .showcase-grid.flip .showcase-copy{order:-1}
   .stats{grid-template-columns:repeat(2,1fr)}
   .contact-grid{grid-template-columns:1fr}
-  .gallery{grid-template-columns:repeat(2,1fr)}
-  .photo.wide,.photo.span2{grid-column:span 2}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .tech-grid.cams .product:last-child{grid-column:span 2}
 }
 @media (max-width:720px){
   .nav-links{display:none}
@@ -208,8 +214,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
   .hero-actions .btn{flex:1;justify-content:center}
   .cta-card{padding:40px 22px}
   .footer{flex-direction:column}
-  .gallery{grid-template-columns:1fr}
-  .photo.wide,.photo.span2{grid-column:auto}
+  .tech-grid{grid-template-columns:1fr}
+  .tech-grid.cams .product:last-child,.span2{grid-column:auto}
   .playlist{grid-template-columns:1fr}
   .contact-place{grid-template-columns:1fr}
 }
@@ -421,31 +427,49 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
       <p data-reveal style="--rd:160ms">Svůj technický park neustále modernizujeme, abychom drželi krok s&nbsp;nároky, které digitální video přináší — od HD přes Full HD až po 4K.</p>
     </div>
 
-    <div class="gallery">
-      <figure class="photo wide" data-reveal>
-        <div class="frame"><img src="images/kamery2.jpg" alt="Kamery Sony HXR MC 2500 E, Panasonic AG HPX 371 a Panasonic HC X1 4K" loading="lazy"></div>
-        <figcaption><h3>Kamery HD · Full HD · 4K</h3><p>Sony „HXR MC 2500 E“ pro HD, Panasonic „AG HPX 371 Broadcast“ pro Full HD a naše vlajková loď Panasonic „HC X1 4K Profesional“.</p></figcaption>
-      </figure>
-      <figure class="photo" data-reveal style="--rd:0ms">
-        <div class="frame"><img src="images/dron.jpg" alt="RC dron oktoptera" loading="lazy"></div>
-        <figcaption><h3>RC dron-profi oktoptera</h3><p>Letecké snímkování v ptačí perspektivě.</p></figcaption>
-      </figure>
-      <figure class="photo span2" data-reveal style="--rd:90ms">
-        <div class="frame"><img src="images/kamery_gopro.jpg" alt="Kamery GoPro Hero 3, 4 a 5" loading="lazy"></div>
-        <figcaption><h3>GoPro Hero Black Edition</h3><p>Speciální palubní kamery dronu, natáčí ve velmi vysokém rozlišení 4K.</p></figcaption>
-      </figure>
-      <figure class="photo" data-reveal style="--rd:0ms">
-        <div class="frame cover"><img src="images/jerab1.jpg" alt="Teleskopický jeřáb" loading="lazy"></div>
-        <figcaption><h3>Teleskopický jeřáb</h3><p>Vlastní konstrukce, kamera až do výšky 5&nbsp;m.</p></figcaption>
-      </figure>
-      <figure class="photo" data-reveal style="--rd:90ms">
-        <div class="frame cover"><img src="images/jerab2.jpg" alt="Jeřáb s kamerou a monitorem" loading="lazy"></div>
-        <figcaption><h3>Záběry přes dav</h3><p>Snadno natočíme i shromáždění lidí shora.</p></figcaption>
-      </figure>
+    <div class="tech-grid cams">
+      <article class="product" data-reveal style="--rd:0ms">
+        <div class="stage"><img src="images/cam-sony.webp" alt="Kamera Sony HXR-MC2500E" loading="lazy"></div>
+        <div class="meta"><div><h3>Sony HXR-MC2500E</h3><p>Ramenní kamera pro obraz v rozlišení HD.</p></div><span class="badge">HD</span></div>
+      </article>
+      <article class="product" data-reveal style="--rd:90ms">
+        <div class="stage"><img src="images/cam-panasonic-hpx.webp" alt="Kamera Panasonic AG-HPX371 Broadcast" loading="lazy"></div>
+        <div class="meta"><div><h3>Panasonic AG-HPX371</h3><p>Broadcast kamera pro natáčení ve Full HD.</p></div><span class="badge">FULL HD</span></div>
+      </article>
+      <article class="product" data-reveal style="--rd:180ms">
+        <div class="stage"><img src="images/cam-panasonic-x1.webp" alt="Kamera Panasonic HC-X1 4K" loading="lazy"></div>
+        <div class="meta"><div><h3>Panasonic HC-X1</h3><p>Naše vlajková loď s nejvyšším rozlišením.</p></div><span class="badge">4K</span></div>
+      </article>
+    </div>
+
+    <div class="tech-grid">
+      <article class="product" data-reveal style="--rd:0ms">
+        <div class="stage"><img src="images/dron.webp" alt="RC dron oktoptera" loading="lazy"></div>
+        <div class="meta"><div><h3>RC dron-profi oktoptera</h3><p>Letecké snímkování v ptačí perspektivě.</p></div><span class="badge">DRON</span></div>
+      </article>
+      <article class="product span2" data-reveal style="--rd:90ms">
+        <div class="stage trio">
+          <figure><img src="images/gopro-hero3.webp" alt="GoPro Hero 3" loading="lazy"><figcaption>Hero 3</figcaption></figure>
+          <figure><img src="images/gopro-hero4.webp" alt="GoPro Hero 4" loading="lazy"><figcaption>Hero 4</figcaption></figure>
+          <figure><img src="images/gopro-hero5.webp" alt="GoPro Hero 5" loading="lazy"><figcaption>Hero 5</figcaption></figure>
+        </div>
+        <div class="meta"><div><h3>GoPro Hero Black Edition</h3><p>Palubní kamery dronu, natáčí ve velmi vysokém rozlišení.</p></div><span class="badge">4K</span></div>
+      </article>
+    </div>
+
+    <div class="tech-grid">
+      <article class="product" data-reveal style="--rd:0ms">
+        <div class="stage photo"><img src="images/jerab1.webp" alt="Teleskopický jeřáb s kamerou" loading="lazy"></div>
+        <div class="meta"><div><h3>Teleskopický jeřáb</h3><p>Vlastní konstrukce, kamera až do výšky 5&nbsp;m.</p></div><span class="badge">5 M</span></div>
+      </article>
+      <article class="product" data-reveal style="--rd:90ms">
+        <div class="stage photo"><img src="images/jerab2.webp" alt="Jeřáb s kamerou a náhledovým monitorem" loading="lazy"></div>
+        <div class="meta"><div><h3>Záběry přes dav</h3><p>Snadno natočíme i shromáždění lidí shora.</p></div></div>
+      </article>
       <article class="card" data-reveal style="--rd:180ms">
         <div class="card-icon"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
         <h3>Záběry, které jinak nejdou</h3>
-        <p>Dron i jeřáb nám umožňují natočit pohledy, které by byly jinak nedosažitelné.</p>
+        <p>Dron i jeřáb nám umožňují natočit pohledy, které by byly jinak nedosažitelné. Vše pak zpracujeme v profesionálním střihovém softwaru.</p>
         <div class="chips"><span class="chip">4K</span><span class="chip">Full HD</span><span class="chip">HD</span><span class="chip">Adobe Video Collection</span></div>
       </article>
     </div>
@@ -488,7 +512,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
       <div class="contact-card" data-reveal style="--rd:0ms">
         <h3>Identita</h3>
         <div class="contact-place">
-          <img src="images/crystal.jpg" alt="Kulturní dům Crystal" loading="lazy">
+          <img src="images/crystal.webp" alt="Kulturní dům Crystal" loading="lazy">
           <p>Pracoviště s ukázkovou místností pro klienty a&nbsp;střihovým videostudiem najdete v&nbsp;přízemí KD Crystal.</p>
         </div>
         <ul class="contact-list">
@@ -512,6 +536,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
       </div>
     </div>
 
+    <div class="footer-panel">
     <footer class="footer">
       <div class="footer-brand">
         <a href="#top" class="brand"><span class="brand-mark">▶</span>AJ KINOREKLAMA</a>
@@ -535,6 +560,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
       </div>
     </footer>
     <div class="copyright">© <span id="year">2026</span> AJ Kinoreklama — všechna práva vyhrazena.</div>
+    </div>
   </section>
 </div>
 
