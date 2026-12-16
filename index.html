@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -20,9 +20,10 @@
   --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
   --accent:#f7c548; --accent-2:#eaa91f; --accent-ink:#1a1200; --velvet:#a3121f;
   --glass:rgba(16,16,18,.86); --glass-2:rgba(20,20,23,.92);
-  --radius:18px; --radius-lg:26px; --maxw:1180px;
+  --radius:10px; --radius-lg:14px; --maxw:1180px;
   --shadow:0 30px 80px -30px rgba(0,0,0,.75);
-  --font:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --font:'Archivo',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --display:'Archivo',Impact,'Arial Narrow',sans-serif; --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -45,8 +46,8 @@ img{display:block;max-width:100%}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .25s ease,background .2s ease,border-color .2s ease;white-space:nowrap;font-family:inherit}
 .btn svg{width:17px;height:17px}
-.btn-primary{color:var(--accent-ink);background:linear-gradient(180deg,var(--accent),var(--accent-2));box-shadow:0 10px 30px -8px rgba(247,197,72,.55),inset 0 1px 0 rgba(255,255,255,.4)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(247,197,72,.7)}
+.btn-primary{color:var(--accent-ink);background:var(--accent);box-shadow:none}
+.btn-primary:hover{background:#ffd462}
 .btn-outline{color:var(--ink);background:rgba(255,255,255,.04);border-color:var(--line-strong)}
 .btn-outline:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
 .btn-ghost{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line-strong);padding:9px 18px}
@@ -55,18 +56,19 @@ img{display:block;max-width:100%}
 svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- HERO ---------- */
-.hero{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%, rgba(5,5,6,.82) 0%, rgba(5,5,6,.28) 44%, transparent 68%)}
+.hero{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(90deg,rgba(5,5,6,.85) 0%,rgba(5,5,6,.55) 38%,transparent 62%)}
 .nav{position:relative;z-index:5;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{white-space:nowrap;display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.16em}
 .brand-mark{color:var(--accent);font-size:14px;transform:translateY(-1px)}
 .nav-links{display:flex;gap:30px;list-style:none}
 .nav-links a{font-size:14.5px;color:var(--muted);transition:color .2s ease}
 .nav-links a:hover{color:var(--ink)}
-.hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px clamp(150px,24vh,260px)}
+.hero-inner{flex:1;width:100%;max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:0 24px 8vh}
 .hero-title{font-size:clamp(34px,5.2vw,62px);font-weight:800;line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 2px 50px rgba(0,0,0,.55)}
 .hero-title em{font-style:normal;background:linear-gradient(180deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{margin-top:24px;max-width:560px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted)}
-.hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-sub{margin-top:26px;max-width:500px;font-size:clamp(16px,2vw,19px);line-height:1.6;color:var(--muted)}
+.hero-actions{margin-top:38px;display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap}
+.cta-card .hero-actions{justify-content:center}
 
 /* ---------- FEATURES / CARDS ---------- */
 .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -204,6 +206,61 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .price-note{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:22px 26px;border-radius:var(--radius);background:rgba(5,5,6,.66);border:1px solid var(--line);font-size:14.5px;line-height:1.65;color:var(--muted)}
 .price-note svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
 .price-note strong{color:var(--ink);font-weight:600}
+
+/* ================= TYPOGRAPHY & SHAPES (film poster / editing-suite look) ================= */
+body{font-family:var(--font);font-size:16px}
+.hero-title,.section-head h2,.showcase-copy h2,.cta-card h2,.brand,.stat-value,.timeline .yr,.price-title,.price-letter{font-family:var(--display)}
+.hero-title{font-size:clamp(52px,8.2vw,118px);font-stretch:68%;font-weight:800;line-height:.9;letter-spacing:-.005em;text-transform:uppercase;max-width:none}
+.hero-title em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent)}
+.section-head h2,.showcase-copy h2,.cta-card h2{font-size:clamp(38px,5.4vw,70px);font-stretch:68%;font-weight:800;line-height:.92;letter-spacing:0;text-transform:uppercase}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;margin-bottom:20px}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px;transform:translateY(-1px)}
+.brand{font-stretch:75%;font-size:24px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.nav-links a{font-size:14px;letter-spacing:.01em}
+/* buttons: flat, squarer, no glow */
+.btn{border-radius:6px;font-weight:600;letter-spacing:.01em;padding:13px 20px}
+.btn-primary{background:var(--accent);box-shadow:none}
+.btn-primary:hover{background:#ffd462;box-shadow:none;transform:none}
+.btn-outline:hover,.btn-ghost:hover{transform:none}
+.btn-ghost{border-radius:6px}
+/* feature cards: bare line icon + running number instead of a tinted box */
+.feature-grid{counter-reset:card}
+.feature-grid .card{counter-increment:card}
+.card-icon{width:100%;height:auto;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-radius:0;margin-bottom:34px}
+.card-icon svg{width:28px;height:28px;stroke-width:1.4}
+.feature-grid .card-icon::after{content:counter(card,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--muted-2);letter-spacing:.06em}
+.card::before{display:none}
+.card h3,.product h3,.contact-card h3{font-stretch:90%;font-weight:700;letter-spacing:0}
+.card h3{font-size:20px}
+/* numbers */
+.stat{text-align:left;padding:26px 24px}
+.stat-value{font-size:clamp(44px,5vw,64px);font-stretch:68%;font-weight:800;line-height:1;letter-spacing:0;background:none;color:var(--ink)}
+.stat-label{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--muted);margin-top:12px}
+.timeline .yr{font-size:30px;font-stretch:68%;background:none;color:var(--accent);line-height:1}
+.dash-top{font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.dash-live,.badge,.chip{font-family:var(--mono);border-radius:4px;font-weight:500;letter-spacing:.04em}
+.badge{background:none}
+.dash-days,.dash-row span,.pl-item small{font-family:var(--mono)}
+.dash-row{font-size:12.5px}
+.dashboard::after{display:none}
+/* price cards: slate-style module letter */
+.price.featured{background:var(--glass-2)}
+.price:hover{transform:none}
+.price-head{display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.price-head .price-tag{display:inline;margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);padding-top:4px}
+.price-head .price-letter{display:block;margin:0;font-size:112px;font-stretch:62%;font-weight:800;line-height:.74;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.38)}
+.price.featured .price-head .price-letter{color:var(--accent);-webkit-text-stroke:0}
+.price-title{margin-top:20px;font-size:28px;font-stretch:72%;font-weight:800;text-transform:uppercase;line-height:1}
+.price-desc{margin-top:10px}
+.price th{font-family:var(--mono);font-weight:500;letter-spacing:.04em;font-size:11px}
+.price td:first-child{font-family:var(--mono);font-size:12.5px}
+.product .stage{border-radius:6px}
+.form label{font-family:var(--mono);font-weight:500;letter-spacing:.06em}
+.form input,.form textarea{border-radius:6px}
+.footer-cols h5{font-family:var(--mono);font-weight:500;letter-spacing:.08em}
+.copyright{font-family:var(--mono);font-size:12px}
+@media (max-width:560px){.price-head .price-letter{font-size:88px}}
+.showcase-copy h2{font-size:clamp(36px,4.2vw,56px)}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:980px){
@@ -382,7 +439,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
     </div>
     <div class="price-grid">
       <article class="price" data-reveal style="--rd:0ms">
-        <div class="price-head"><div class="price-mod">A</div><div><h3>Modul A</h3><span>Statický obraz</span></div></div>
+        <div class="price-head"><span class="price-tag">Modul</span><span class="price-letter">A</span></div>
+        <h3 class="price-title">Statický obraz</h3>
         <p class="price-desc">Statický obraz nebo série max. 3 obrazů s hudebním doprovodem.</p>
         <table>
           <thead><tr><th>Spot</th><th>1 týden</th><th>1 měsíc</th><th>3+ měsíce</th></tr></thead>
@@ -390,7 +448,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
         </table>
       </article>
       <article class="price featured" data-reveal style="--rd:90ms">
-        <div class="price-head"><div class="price-mod">B</div><div><h3>Modul B</h3><span>Animace + komentář</span></div></div>
+        <div class="price-head"><span class="price-tag">Modul</span><span class="price-letter">B</span></div>
+        <h3 class="price-title">Animace + komentář</h3>
         <p class="price-desc">Animovaný obraz nebo série max. 6 animovaných obrazů s mluveným komentářem a hudebním podkresem.</p>
         <table>
           <thead><tr><th>Spot</th><th>1 týden</th><th>1 měsíc</th><th>3+ měsíce</th></tr></thead>
@@ -398,7 +457,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
         </table>
       </article>
       <article class="price" data-reveal style="--rd:180ms">
-        <div class="price-head"><div class="price-mod">C</div><div><h3>Modul C</h3><span>HD video</span></div></div>
+        <div class="price-head"><span class="price-tag">Modul</span><span class="price-letter">C</span></div>
+        <h3 class="price-title">HD video</h3>
         <p class="price-desc">Animovaný obraz v kombinaci s HD videem nebo HD video se synchronním moderovaným komentářem a synchronním hudebním podkresem.</p>
         <table>
           <thead><tr><th>Spot</th><th>1 týden</th><th>1 měsíc</th><th>3+ měsíce</th></tr></thead>
@@ -755,11 +815,11 @@ finalPass.uniforms.torusTexture.value = torusComposer.renderTarget1.texture;
 finalComposer.addPass(finalPass);
 
 // ---------- scroll choreography ----------
-const STOPS_X = [{p:0,v:0},{p:0.32,v:-3.1},{p:0.64,v:3.2},{p:1,v:0}];
-const STOPS_Y = [{p:0,v:-4.3},{p:0.32,v:0.45},{p:0.64,v:0.35},{p:1,v:0.15}];
-const STOPS_S = [{p:0,v:2.1},{p:0.32,v:0.9},{p:0.64,v:0.85},{p:1,v:1.0}];
-const STOPS_TILT = [{p:0,v:CONFIG.tiltStart},{p:0.32,v:-0.75},{p:0.64,v:-0.6},{p:1,v:CONFIG.tiltEnd}];
-const STOPS_YAW = [{p:0,v:0},{p:0.32,v:0.55},{p:0.64,v:-0.6},{p:1,v:0.15}];
+const STOPS_X = [{p:0,v:2.75},{p:0.32,v:-3.1},{p:0.64,v:3.2},{p:1,v:0}];
+const STOPS_Y = [{p:0,v:-0.15},{p:0.32,v:0.45},{p:0.64,v:0.35},{p:1,v:0.15}];
+const STOPS_S = [{p:0,v:1.08},{p:0.32,v:0.9},{p:0.64,v:0.85},{p:1,v:1.0}];
+const STOPS_TILT = [{p:0,v:-0.85},{p:0.32,v:-0.75},{p:0.64,v:-0.6},{p:1,v:CONFIG.tiltEnd}];
+const STOPS_YAW = [{p:0,v:-0.45},{p:0.32,v:0.55},{p:0.64,v:-0.6},{p:1,v:0.15}];
 
 const worldGroup = new THREE.Group();          // position + uniform scale only
 worldGroup.position.set(STOPS_X[0].v, STOPS_Y[0].v, 0);
@@ -960,6 +1020,7 @@ const glowMesh = new THREE.Mesh(
 glowMesh.scale.setScalar(CONFIG.reelRadius * 2.4);
 glowMesh.position.z = -0.6;
 glowMesh.layers.set(LAYERS.BLOOM_SCENE);
+glowMesh.visible = false; // no halo — clean product-shot look
 worldGroup.add(glowMesh);
 
 // ---------- motes + stars ----------
@@ -1063,7 +1124,7 @@ onResize();
 const ENTRY_DUR = 1.9, ENTRY_START_Y = -6.5;
 const entryStart = performance.now() / 1000;
 let curP = 0, curX = STOPS_X[0].v, curY = STOPS_Y[0].v, curS = STOPS_S[0].v;
-let curTilt = CONFIG.tiltStart, curYaw = 0, spinAngle = 0, lastScroll = window.scrollY, boost = 0;
+let curTilt = -0.85, curYaw = -0.45, spinAngle = 0, lastScroll = window.scrollY, boost = 0;
 let last = performance.now();
 
 function tick(now) {
@@ -1075,6 +1136,8 @@ function tick(now) {
   const pTarget = clamp(max > 0 ? window.scrollY / max : 0, 0, 1);
   curP += (pTarget - curP) * Math.min(1, dt * 4.5);
 
+  const narrow = window.innerWidth < 760;
+  STOPS_X[0].v = narrow ? 0.6 : 2.75; STOPS_Y[0].v = narrow ? -3.6 : -0.15; STOPS_S[0].v = narrow ? 0.95 : 1.08;
   const sideScale = clamp(window.innerWidth / 1200, 0.5, 1);
   const k = Math.min(1, dt * 3.2);
   curX += (sample(STOPS_X, curP) * sideScale - curX) * k;
